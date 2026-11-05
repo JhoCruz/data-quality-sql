@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back-Office Data Quality</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f5f7fb; color: #172235; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.45; }
+    main { max-width: 1120px; margin: auto; padding: 28px 22px 64px; }
+    header { background: #11233f; color: #fff; padding: 36px 22px; }
+    header > div { max-width: 1120px; margin: auto; }
+    .eyebrow { color: #9fdbff; font-size: .75rem; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    header p { max-width: 720px; margin: 0; color: #d7e5f4; }
+    .meta { margin-top: 17px; font-size: .9rem; color: #d7e5f4; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
+    .card, section { background: #fff; border: 1px solid #dce4ef; border-radius: 12px; box-shadow: 0 3px 14px rgba(18, 37, 65, .04); }
+    .card { padding: 18px; }
+    .card span { display: block; color: #4b5d74; font-size: .88rem; }
+    .card strong { display: block; color: #123a66; font-size: 2rem; margin-top: 5px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    section { padding: 21px; margin-bottom: 18px; }
+    h2 { font-size: 1.12rem; margin: 0 0 14px; }
+    .note { color: #53657c; font-size: .84rem; margin: 10px 0 0; }
+    .bar-row { display: grid; grid-template-columns: 150px 1fr 34px; align-items: center; gap: 11px; margin: 12px 0; font-size: .88rem; }
+    .bar-label { white-space: nowrap; }
+    .bar-track { height: 12px; border-radius: 20px; background: #e9eef5; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: 20px; background: #1c75bc; }
+    .bar-row strong { text-align: right; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+    th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid #e5ebf2; white-space: nowrap; }
+    thead th { background: #edf3f9; color: #314968; }
+    tbody tr:hover { background: #f5f9fd; }
+    input { display: block; width: 100%; max-width: 360px; padding: 10px 12px; margin: 0 0 14px; border: 1px solid #aebdd0; border-radius: 7px; font: inherit; }
+    footer { color: #53657c; font-size: .84rem; margin-top: 20px; }
+    @media (max-width: 750px) { .cards { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 135px 1fr 30px; } }
+    @media (max-width: 430px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><div>
+    <div class="eyebrow">Request quality overview</div>
+    <h1>Back-Office Data Quality</h1>
+    <p>SQL checks for workload, overdue requests, missing information, and cases that need human review.</p>
+    <div class="meta">Fictional snapshot: 2026-09-30 &nbsp;·&nbsp; Overdue cutoff: 2026-09-30</div>
+  </div></header>
+  <main>
+    <div class="cards"><div class="card"><span>Requests</span><strong>240</strong></div><div class="card"><span>Open</span><strong>158</strong></div><div class="card"><span>Overdue open</span><strong>138</strong></div><div class="card"><span>With quality issue</span><strong>64</strong></div></div>
+    <div class="grid">
+      <section aria-labelledby="quality-heading">
+        <h2 id="quality-heading">Quality checks</h2>
+        <div class="bar-row"><span class="bar-label">Incomplete documents</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><strong>21</strong></div><div class="bar-row"><span class="bar-label">Duplicate reference</span><span class="bar-track"><span class="bar-fill" style="width:95%"></span></span><strong>20</strong></div><div class="bar-row"><span class="bar-label">Missing team</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><strong>14</strong></div><div class="bar-row"><span class="bar-label">Status/date conflict</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><strong>7</strong></div><div class="bar-row"><span class="bar-label">Due before opened</span><span class="bar-track"><span class="bar-fill" style="width:24%"></span></span><strong>5</strong></div>
+        <p class="note">A request may fail more than one check. Counts must not be added together.</p>
+      </section>
+      <section aria-labelledby="monthly-heading">
+        <h2 id="monthly-heading">Requests opened by month</h2>
+        <div class="bar-row"><span class="bar-label">2026-07</span><span class="bar-track"><span class="bar-fill" style="width:99%"></span></span><strong>80</strong></div><div class="bar-row"><span class="bar-label">2026-08</span><span class="bar-track"><span class="bar-fill" style="width:98%"></span></span><strong>79</strong></div><div class="bar-row"><span class="bar-label">2026-09</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><strong>81</strong></div>
+        <p class="note">2026-07: 26 currently closed, 2026-08: 26 currently closed, 2026-09: 30 currently closed. “Currently closed” refers to the snapshot, not the month of closure.</p>
+      </section>
+    </div>
+    <section aria-labelledby="team-heading">
+      <h2 id="team-heading">Workload by team</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Team</th><th>Total</th><th>Open</th><th>Overdue open</th><th>Incomplete documents</th></tr></thead>
+        <tbody><tr><th scope='row'>Gamma</th><td>86</td><td>55</td><td>46</td><td>8</td></tr><tr><th scope='row'>Alpha</th><td>72</td><td>49</td><td>45</td><td>6</td></tr><tr><th scope='row'>Beta</th><td>68</td><td>44</td><td>39</td><td>6</td></tr><tr><th scope='row'>Unassigned</th><td>14</td><td>10</td><td>8</td><td>1</td></tr></tbody>
+      </table></div>
+    </section>
+    <section aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Priority review queue</h2>
+      <p class="note">The top 50 flagged requests, ordered by number of flags. This list recommends investigation and makes no automatic corrections.</p>
+      <label for="request-search">Search this queue</label>
+      <input id="request-search" type="search" placeholder="Request, reference, team, or flag">
+      <div id="queue-status" role="status"></div>
+      <div class="table-wrap"><table id="queue-table">
+        <thead><tr><th>Request</th><th>Reference</th><th>Team</th><th>Due</th><th>Flags</th><th>Reasons</th></tr></thead>
+        <tbody><tr><th scope='row'>REQ-0022</th><td>REF-0022</td><td>Gamma</td><td>2026-07-19</td><td>3</td><td>Duplicate, Documents, Overdue</td></tr><tr><th scope='row'>REQ-0068</th><td>REF-0068</td><td>Unassigned</td><td>2026-07-26</td><td>3</td><td>Duplicate, No team, Overdue</td></tr><tr><th scope='row'>REQ-0187</th><td>REF-0187</td><td>Unassigned</td><td>2026-09-21</td><td>3</td><td>No team, Documents, Overdue</td></tr><tr><th scope='row'>REQ-0119</th><td>REF-0119</td><td>Unassigned</td><td>2026-07-15</td><td>2</td><td>No team, Overdue</td></tr><tr><th scope='row'>REQ-0134</th><td>REF-0134</td><td>Gamma</td><td>2026-07-15</td><td>2</td><td>Status/date, Overdue</td></tr><tr><th scope='row'>REQ-0046</th><td>REF-0045</td><td>Beta</td><td>2026-07-21</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0115</th><td>REF-0114</td><td>Gamma</td><td>2026-07-25</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0092</th><td>REF-0091</td><td>Gamma</td><td>2026-07-28</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0110</th><td>REF-0110</td><td>Alpha</td><td>2026-07-30</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0067</th><td>REF-0067</td><td>Alpha</td><td>2026-08-06</td><td>2</td><td>Status/date, Overdue</td></tr><tr><th scope='row'>REQ-0184</th><td>REF-0183</td><td>Gamma</td><td>2026-08-06</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0034</th><td>REF-0034</td><td>Unassigned</td><td>2026-08-08</td><td>2</td><td>No team, Overdue</td></tr><tr><th scope='row'>REQ-0077</th><td>REF-0077</td><td>Beta</td><td>2026-08-11</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0088</th><td>REF-0088</td><td>Gamma</td><td>2026-08-11</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0137</th><td>REF-0137</td><td>Beta</td><td>2026-08-13</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0085</th><td>REF-0085</td><td>Unassigned</td><td>2026-08-14</td><td>2</td><td>No team, Overdue</td></tr><tr><th scope='row'>REQ-0023</th><td>REF-0022</td><td>Alpha</td><td>2026-08-28</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0176</th><td>REF-0176</td><td>Alpha</td><td>2026-08-28</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0209</th><td>REF-0209</td><td>Beta</td><td>2026-08-30</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0055</th><td>REF-0055</td><td>Gamma</td><td>2026-09-02</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0143</th><td>REF-0143</td><td>Beta</td><td>2026-09-06</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0229</th><td>REF-0229</td><td>Beta</td><td>2026-09-06</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0154</th><td>REF-0154</td><td>Alpha</td><td>2026-09-11</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0017</th><td>REF-0017</td><td>Unassigned</td><td>2026-09-13</td><td>2</td><td>No team, Overdue</td></tr><tr><th scope='row'>REQ-0238</th><td>REF-0238</td><td>Unassigned</td><td>2026-09-14</td><td>2</td><td>No team, Overdue</td></tr><tr><th scope='row'>REQ-0136</th><td>REF-0136</td><td>Unassigned</td><td>2026-09-15</td><td>2</td><td>No team, Overdue</td></tr><tr><th scope='row'>REQ-0044</th><td>REF-0044</td><td>Gamma</td><td>2026-09-17</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0091</th><td>REF-0091</td><td>Gamma</td><td>2026-09-19</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0201</th><td>REF-0201</td><td>Beta</td><td>2026-09-20</td><td>2</td><td>Status/date, Overdue</td></tr><tr><th scope='row'>REQ-0121</th><td>REF-0121</td><td>Beta</td><td>2026-09-24</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0160</th><td>REF-0160</td><td>Gamma</td><td>2026-09-24</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0011</th><td>REF-0011</td><td>Beta</td><td>2026-09-28</td><td>2</td><td>Documents, Overdue</td></tr><tr><th scope='row'>REQ-0206</th><td>REF-0206</td><td>Gamma</td><td>2026-09-29</td><td>2</td><td>Duplicate, Overdue</td></tr><tr><th scope='row'>REQ-0211</th><td>REF-0211</td><td>Gamma</td><td>2026-07-07</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0005</th><td>REF-0005</td><td>Alpha</td><td>2026-07-10</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0098</th><td>REF-0098</td><td>Gamma</td><td>2026-07-12</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0182</th><td>REF-0182</td><td>Alpha</td><td>2026-07-14</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0095</th><td>REF-0095</td><td>Alpha</td><td>2026-07-15</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0142</th><td>REF-0142</td><td>Alpha</td><td>2026-07-15</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0181</th><td>REF-0181</td><td>Alpha</td><td>2026-07-16</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0014</th><td>REF-0014</td><td>Alpha</td><td>2026-07-17</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0133</th><td>REF-0133</td><td>Alpha</td><td>2026-07-17</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0020</th><td>REF-0020</td><td>Alpha</td><td>2026-07-18</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0032</th><td>REF-0032</td><td>Gamma</td><td>2026-07-18</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0071</th><td>REF-0071</td><td>Alpha</td><td>2026-07-18</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0139</th><td>REF-0139</td><td>Gamma</td><td>2026-07-21</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0199</th><td>REF-0199</td><td>Beta</td><td>2026-07-21</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0089</th><td>REF-0089</td><td>Alpha</td><td>2026-07-22</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0125</th><td>REF-0125</td><td>Gamma</td><td>2026-07-22</td><td>1</td><td>Overdue</td></tr><tr><th scope='row'>REQ-0200</th><td>REF-0200</td><td>Gamma</td><td>2026-07-23</td><td>1</td><td>Overdue</td></tr></tbody>
+      </table></div>
+    </section>
+    <footer>All 240 records are generated for demonstration. The dataset contains no personal or employer information. Only overdue measures use the cutoff date; other metrics describe the fixed snapshot.</footer>
+  </main>
+  <script>
+    const search = document.getElementById('request-search');
+    const queue = document.getElementById('queue-table');
+    const queueStatus = document.getElementById('queue-status');
+    const rows = queue.querySelectorAll('tbody tr');
+
+    function filterQueue() {
+      const query = search.value.toLowerCase().trim();
+      let hasMatches = false;
+      for (const row of rows) {
+        row.hidden = !row.textContent.toLowerCase().includes(query);
+        if (!row.hidden) hasMatches = true;
+      }
+      queue.hidden = !hasMatches;
+      queueStatus.textContent = hasMatches ? '' : 'No requests found.';
+    }
+
+    search.addEventListener('input', filterQueue);
+    filterQueue();
+  </script>
+</body>
+</html>
