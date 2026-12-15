@@ -1,6 +1,6 @@
 # Qualidade de dados com SQL
 
-![Consultas SQL transformam dados operacionais em uma fila para revisão](docs/images/project-banner.svg)
+![Consultas SQL transformam dados operacionais em uma fila para revisão](docs/images/project-banner.pt-BR.svg)
 
 [![Testes](https://github.com/JhoCruz/data-quality-sql/actions/workflows/tests.yml/badge.svg)](https://github.com/JhoCruz/data-quality-sql/actions/workflows/tests.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
