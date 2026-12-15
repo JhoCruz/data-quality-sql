@@ -69,6 +69,20 @@ class ProjectTest(unittest.TestCase):
                 dashboard,
                 (ROOT / "docs" / "dashboard.html").read_text(encoding="utf-8"),
             )
+            portuguese = (output / "dashboard.pt-BR.html").read_text(encoding="utf-8")
+            self.assertIn('<html lang="pt-BR">', portuguese)
+            self.assertIn("Fila priorizada para revisão", portuguese)
+            self.assertIn("Nenhuma solicitação encontrada.", portuguese)
+            self.assertIn('placeholder="Solicitação, referência, equipe ou alerta"', portuguese)
+            self.assertNotIn("Priority review queue", portuguese)
+            for value in ("240", "158", "138", "64"):
+                self.assertIn(f"<strong>{value}</strong>", portuguese)
+            for row in read_csv(output / "review_queue.csv"):
+                self.assertIn(row["request_id"], portuguese)
+            self.assertEqual(
+                portuguese,
+                (ROOT / "docs" / "dashboard.pt-BR.html").read_text(encoding="utf-8"),
+            )
 
     def test_cutoff_only_changes_overdue_metrics(self) -> None:
         with tempfile.TemporaryDirectory() as earlier, tempfile.TemporaryDirectory() as later:

@@ -22,7 +22,7 @@ Run this command from the repository root with **Python 3.10 or newer**. It uses
 python run.py --overdue-cutoff 2026-09-30
 ```
 
-`run.py` writes six CSV reports, `summary.md`, and a self-contained `dashboard.html` to `reports/`. Open the HTML file in a browser to inspect the charts and search the review queue. You can change the overdue threshold with `--overdue-cutoff YYYY-MM-DD` or choose another report folder with `--output-dir PATH`.
+`run.py` writes six CSV reports, `summary.md`, and self-contained dashboards to `reports/`: `dashboard.html` in English and `dashboard.pt-BR.html` in Portuguese. Open either HTML file in a browser to inspect the charts and search the review queue. You can change the overdue threshold with `--overdue-cutoff YYYY-MM-DD` or choose another report folder with `--output-dir PATH`.
 
 To regenerate the input CSV and run the tests, use the following commands.
 

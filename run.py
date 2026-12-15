@@ -129,7 +129,7 @@ def main() -> None:
         }
     write_summary(results, args.cutoff, args.output_dir)
     render_dashboard(results, args.cutoff, args.output_dir)
-    print(f"Created {len(QUERIES)} CSV reports, a summary and a dashboard in {args.output_dir}")
+    print(f"Created {len(QUERIES)} CSV reports, a summary and English/Portuguese dashboards in {args.output_dir}")
 
 
 if __name__ == "__main__":

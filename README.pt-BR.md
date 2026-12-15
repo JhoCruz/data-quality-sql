@@ -22,7 +22,7 @@ Com **Python 3.10 ou mais recente**, rode o comando na raiz do projeto. Ele usa 
 python run.py --overdue-cutoff 2026-09-30
 ```
 
-Os relatórios aparecem na pasta `reports/`. O arquivo `summary.md` resume os números; os arquivos CSV guardam os resultados das consultas; `dashboard.html` é o painel visual. O arquivo `request_features.csv` traz as 240 solicitações com as regras marcadas, pronto para importar em uma ferramenta de BI. A base é um retrato fixo de 30 de setembro de 2026. Mudar a data de corte altera apenas a contagem de atrasos.
+Os relatórios aparecem na pasta `reports/`. O arquivo `summary.md` resume os números; os arquivos CSV guardam os resultados das consultas; `dashboard.pt-BR.html` é o painel visual em português (`dashboard.html` traz a versão em inglês). O arquivo `request_features.csv` traz as 240 solicitações com as regras marcadas, pronto para importar em uma ferramenta de BI. A base é um retrato fixo de 30 de setembro de 2026. Mudar a data de corte altera apenas a contagem de atrasos.
 
 Para recriar o CSV e rodar os testes, use os comandos abaixo.
 
@@ -33,9 +33,9 @@ python -m unittest discover -s tests -v
 
 ## Prévia do painel
 
-![Painel com quatro indicadores da fila e gráficos de qualidade e volume mensal](docs/dashboard-preview.jpg)
+![Painel em português com quatro indicadores da fila e gráficos de qualidade e volume mensal](docs/dashboard-preview.pt-BR.jpg)
 
-Salve uma cópia do [painel de exemplo](docs/dashboard.html) e abra o arquivo HTML no navegador para experimentar a busca.
+Salve uma cópia do [painel de exemplo em português](docs/dashboard.pt-BR.html) e abra o arquivo HTML no navegador para experimentar a busca.
 
 ## O que o projeto faz
 
