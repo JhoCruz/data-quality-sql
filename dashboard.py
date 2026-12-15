@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from html import escape
 from pathlib import Path
+import re
 
 
 def safe(value: object) -> str:
@@ -108,6 +109,78 @@ def render_dashboard(
     }.items():
         page = page.replace(marker, content)
     (output_dir / "dashboard.html").write_text(page, encoding="utf-8")
+    (output_dir / "dashboard.pt-BR.html").write_text(
+        portuguese_dashboard(page), encoding="utf-8"
+    )
+
+
+PORTUGUESE_LABELS = {
+    "Back-Office Data Quality": "Qualidade de dados operacionais",
+    "Request quality overview": "Visão geral da qualidade das solicitações",
+    "SQL checks for workload, overdue requests, missing information, and cases that need human review.":
+        "Consultas SQL sobre volume de trabalho, atrasos, informações incompletas e casos que precisam de revisão humana.",
+    "Fictional snapshot:": "Retrato fictício:",
+    "Overdue cutoff:": "Data de corte para atrasos:",
+    "Requests": "Solicitações",
+    "Open": "Abertas",
+    "Overdue open": "Abertas em atraso",
+    "With quality issue": "Com inconsistências",
+    "Quality checks": "Verificações de qualidade",
+    "Duplicate reference": "Referência repetida",
+    "Missing team": "Sem equipe",
+    "Incomplete documents": "Documentação incompleta",
+    "Due before opened": "Vencimento antes da abertura",
+    "Status/date conflict": "Conflito entre status e data",
+    "A request may fail more than one check. Counts must not be added together.":
+        "Uma solicitação pode falhar em mais de uma regra. As contagens não devem ser somadas.",
+    "Requests opened by month": "Solicitações abertas por mês",
+    "“Currently closed” refers to the snapshot, not the month of closure.":
+        "“Encerradas no retrato” descreve o estado na base, não o mês do encerramento.",
+    "currently closed": "encerradas no retrato",
+    "Workload by team": "Volume por equipe",
+    "Team": "Equipe",
+    "Unassigned": "Sem equipe",
+    "Priority review queue": "Fila priorizada para revisão",
+    "The top 50 flagged requests, ordered by number of flags. This list recommends investigation and makes no automatic corrections.":
+        "As 50 primeiras solicitações sinalizadas, ordenadas pelo número de alertas. A lista orienta a investigação e não corrige registros automaticamente.",
+    "Search this queue": "Buscar nesta fila",
+    "Request": "Solicitação",
+    "Reference": "Referência",
+    "Due": "Vencimento",
+    "Flags": "Alertas",
+    "Reasons": "Motivos",
+    "Duplicate": "Referência repetida",
+    "No team": "Sem equipe",
+    "Documents": "Documentos",
+    "Date order": "Ordem das datas",
+    "Status/date": "Status/data",
+    "Overdue": "Atraso",
+    "No requests found.": "Nenhuma solicitação encontrada.",
+    "All 240 records are generated for demonstration. The dataset contains no personal or employer information. Only overdue measures use the cutoff date; other metrics describe the fixed snapshot.":
+        "Os 240 registros foram gerados para demonstração. A base não contém informações pessoais nem de empregadores. Apenas as medidas de atraso usam a data de corte; as demais descrevem o retrato fixo da base.",
+}
+
+
+def portuguese_dashboard(page: str) -> str:
+    """Translate presentation text while preserving SQL values and English output."""
+    phrases = re.compile("|".join(
+        re.escape(label) for label in sorted(PORTUGUESE_LABELS, key=len, reverse=True)
+    ))
+    page = re.sub(
+        r">([^<]*)<",
+        lambda match: ">" + phrases.sub(
+            lambda phrase: PORTUGUESE_LABELS[phrase.group()], match.group(1)
+        ) + "<",
+        page,
+    )
+    return page.replace('lang="en"', 'lang="pt-BR"').replace(
+        'placeholder="Request, reference, team, or flag"',
+        'placeholder="Solicitação, referência, equipe ou alerta"',
+    ).replace(
+        'grid-template-columns: 150px 1fr 34px',
+        'grid-template-columns: 195px 1fr 34px',
+    ).replace('white-space: nowrap; }\n    .bar-track',
+              'white-space: normal; }\n    .bar-track')
 
 
 PAGE = """<!doctype html>

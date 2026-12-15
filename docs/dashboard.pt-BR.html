@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qualidade de dados operacionais</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f5f7fb; color: #172235; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.45; }
+    main { max-width: 1120px; margin: auto; padding: 28px 22px 64px; }
+    header { background: #11233f; color: #fff; padding: 36px 22px; }
+    header > div { max-width: 1120px; margin: auto; }
+    .eyebrow { color: #9fdbff; font-size: .75rem; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    header p { max-width: 720px; margin: 0; color: #d7e5f4; }
+    .meta { margin-top: 17px; font-size: .9rem; color: #d7e5f4; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
+    .card, section { background: #fff; border: 1px solid #dce4ef; border-radius: 12px; box-shadow: 0 3px 14px rgba(18, 37, 65, .04); }
+    .card { padding: 18px; }
+    .card span { display: block; color: #4b5d74; font-size: .88rem; }
+    .card strong { display: block; color: #123a66; font-size: 2rem; margin-top: 5px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    section { padding: 21px; margin-bottom: 18px; }
+    h2 { font-size: 1.12rem; margin: 0 0 14px; }
+    .note { color: #53657c; font-size: .84rem; margin: 10px 0 0; }
+    .bar-row { display: grid; grid-template-columns: 195px 1fr 34px; align-items: center; gap: 11px; margin: 12px 0; font-size: .88rem; }
+    .bar-label { white-space: normal; }
+    .bar-track { height: 12px; border-radius: 20px; background: #e9eef5; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: 20px; background: #1c75bc; }
+    .bar-row strong { text-align: right; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+    th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid #e5ebf2; white-space: nowrap; }
+    thead th { background: #edf3f9; color: #314968; }
+    tbody tr:hover { background: #f5f9fd; }
+    input { display: block; width: 100%; max-width: 360px; padding: 10px 12px; margin: 0 0 14px; border: 1px solid #aebdd0; border-radius: 7px; font: inherit; }
+    footer { color: #53657c; font-size: .84rem; margin-top: 20px; }
+    @media (max-width: 750px) { .cards { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 135px 1fr 30px; } }
+    @media (max-width: 430px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><div>
+    <div class="eyebrow">Visão geral da qualidade das solicitações</div>
+    <h1>Qualidade de dados operacionais</h1>
+    <p>Consultas SQL sobre volume de trabalho, atrasos, informações incompletas e casos que precisam de revisão humana.</p>
+    <div class="meta">Retrato fictício: 2026-09-30 &nbsp;·&nbsp; Data de corte para atrasos: 2026-09-30</div>
+  </div></header>
+  <main>
+    <div class="cards"><div class="card"><span>Solicitações</span><strong>240</strong></div><div class="card"><span>Abertas</span><strong>158</strong></div><div class="card"><span>Abertas em atraso</span><strong>138</strong></div><div class="card"><span>Com inconsistências</span><strong>64</strong></div></div>
+    <div class="grid">
+      <section aria-labelledby="quality-heading">
+        <h2 id="quality-heading">Verificações de qualidade</h2>
+        <div class="bar-row"><span class="bar-label">Documentação incompleta</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><strong>21</strong></div><div class="bar-row"><span class="bar-label">Referência repetida</span><span class="bar-track"><span class="bar-fill" style="width:95%"></span></span><strong>20</strong></div><div class="bar-row"><span class="bar-label">Sem equipe</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><strong>14</strong></div><div class="bar-row"><span class="bar-label">Conflito entre status e data</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><strong>7</strong></div><div class="bar-row"><span class="bar-label">Vencimento antes da abertura</span><span class="bar-track"><span class="bar-fill" style="width:24%"></span></span><strong>5</strong></div>
+        <p class="note">Uma solicitação pode falhar em mais de uma regra. As contagens não devem ser somadas.</p>
+      </section>
+      <section aria-labelledby="monthly-heading">
+        <h2 id="monthly-heading">Solicitações abertas por mês</h2>
+        <div class="bar-row"><span class="bar-label">2026-07</span><span class="bar-track"><span class="bar-fill" style="width:99%"></span></span><strong>80</strong></div><div class="bar-row"><span class="bar-label">2026-08</span><span class="bar-track"><span class="bar-fill" style="width:98%"></span></span><strong>79</strong></div><div class="bar-row"><span class="bar-label">2026-09</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><strong>81</strong></div>
+        <p class="note">2026-07: 26 encerradas no retrato, 2026-08: 26 encerradas no retrato, 2026-09: 30 encerradas no retrato. “Encerradas no retrato” descreve o estado na base, não o mês do encerramento.</p>
+      </section>
+    </div>
+    <section aria-labelledby="team-heading">
+      <h2 id="team-heading">Volume por equipe</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Equipe</th><th>Total</th><th>Abertas</th><th>Abertas em atraso</th><th>Documentação incompleta</th></tr></thead>
+        <tbody><tr><th scope='row'>Gamma</th><td>86</td><td>55</td><td>46</td><td>8</td></tr><tr><th scope='row'>Alpha</th><td>72</td><td>49</td><td>45</td><td>6</td></tr><tr><th scope='row'>Beta</th><td>68</td><td>44</td><td>39</td><td>6</td></tr><tr><th scope='row'>Sem equipe</th><td>14</td><td>10</td><td>8</td><td>1</td></tr></tbody>
+      </table></div>
+    </section>
+    <section aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Fila priorizada para revisão</h2>
+      <p class="note">As 50 primeiras solicitações sinalizadas, ordenadas pelo número de alertas. A lista orienta a investigação e não corrige registros automaticamente.</p>
+      <label for="request-search">Buscar nesta fila</label>
+      <input id="request-search" type="search" placeholder="Solicitação, referência, equipe ou alerta">
+      <div id="queue-status" role="status"></div>
+      <div class="table-wrap"><table id="queue-table">
+        <thead><tr><th>Solicitação</th><th>Referência</th><th>Equipe</th><th>Vencimento</th><th>Alertas</th><th>Motivos</th></tr></thead>
+        <tbody><tr><th scope='row'>REQ-0022</th><td>REF-0022</td><td>Gamma</td><td>2026-07-19</td><td>3</td><td>Referência repetida, Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0068</th><td>REF-0068</td><td>Sem equipe</td><td>2026-07-26</td><td>3</td><td>Referência repetida, Sem equipe, Atraso</td></tr><tr><th scope='row'>REQ-0187</th><td>REF-0187</td><td>Sem equipe</td><td>2026-09-21</td><td>3</td><td>Sem equipe, Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0119</th><td>REF-0119</td><td>Sem equipe</td><td>2026-07-15</td><td>2</td><td>Sem equipe, Atraso</td></tr><tr><th scope='row'>REQ-0134</th><td>REF-0134</td><td>Gamma</td><td>2026-07-15</td><td>2</td><td>Status/data, Atraso</td></tr><tr><th scope='row'>REQ-0046</th><td>REF-0045</td><td>Beta</td><td>2026-07-21</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0115</th><td>REF-0114</td><td>Gamma</td><td>2026-07-25</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0092</th><td>REF-0091</td><td>Gamma</td><td>2026-07-28</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0110</th><td>REF-0110</td><td>Alpha</td><td>2026-07-30</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0067</th><td>REF-0067</td><td>Alpha</td><td>2026-08-06</td><td>2</td><td>Status/data, Atraso</td></tr><tr><th scope='row'>REQ-0184</th><td>REF-0183</td><td>Gamma</td><td>2026-08-06</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0034</th><td>REF-0034</td><td>Sem equipe</td><td>2026-08-08</td><td>2</td><td>Sem equipe, Atraso</td></tr><tr><th scope='row'>REQ-0077</th><td>REF-0077</td><td>Beta</td><td>2026-08-11</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0088</th><td>REF-0088</td><td>Gamma</td><td>2026-08-11</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0137</th><td>REF-0137</td><td>Beta</td><td>2026-08-13</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0085</th><td>REF-0085</td><td>Sem equipe</td><td>2026-08-14</td><td>2</td><td>Sem equipe, Atraso</td></tr><tr><th scope='row'>REQ-0023</th><td>REF-0022</td><td>Alpha</td><td>2026-08-28</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0176</th><td>REF-0176</td><td>Alpha</td><td>2026-08-28</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0209</th><td>REF-0209</td><td>Beta</td><td>2026-08-30</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0055</th><td>REF-0055</td><td>Gamma</td><td>2026-09-02</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0143</th><td>REF-0143</td><td>Beta</td><td>2026-09-06</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0229</th><td>REF-0229</td><td>Beta</td><td>2026-09-06</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0154</th><td>REF-0154</td><td>Alpha</td><td>2026-09-11</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0017</th><td>REF-0017</td><td>Sem equipe</td><td>2026-09-13</td><td>2</td><td>Sem equipe, Atraso</td></tr><tr><th scope='row'>REQ-0238</th><td>REF-0238</td><td>Sem equipe</td><td>2026-09-14</td><td>2</td><td>Sem equipe, Atraso</td></tr><tr><th scope='row'>REQ-0136</th><td>REF-0136</td><td>Sem equipe</td><td>2026-09-15</td><td>2</td><td>Sem equipe, Atraso</td></tr><tr><th scope='row'>REQ-0044</th><td>REF-0044</td><td>Gamma</td><td>2026-09-17</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0091</th><td>REF-0091</td><td>Gamma</td><td>2026-09-19</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0201</th><td>REF-0201</td><td>Beta</td><td>2026-09-20</td><td>2</td><td>Status/data, Atraso</td></tr><tr><th scope='row'>REQ-0121</th><td>REF-0121</td><td>Beta</td><td>2026-09-24</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0160</th><td>REF-0160</td><td>Gamma</td><td>2026-09-24</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0011</th><td>REF-0011</td><td>Beta</td><td>2026-09-28</td><td>2</td><td>Documentos, Atraso</td></tr><tr><th scope='row'>REQ-0206</th><td>REF-0206</td><td>Gamma</td><td>2026-09-29</td><td>2</td><td>Referência repetida, Atraso</td></tr><tr><th scope='row'>REQ-0211</th><td>REF-0211</td><td>Gamma</td><td>2026-07-07</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0005</th><td>REF-0005</td><td>Alpha</td><td>2026-07-10</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0098</th><td>REF-0098</td><td>Gamma</td><td>2026-07-12</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0182</th><td>REF-0182</td><td>Alpha</td><td>2026-07-14</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0095</th><td>REF-0095</td><td>Alpha</td><td>2026-07-15</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0142</th><td>REF-0142</td><td>Alpha</td><td>2026-07-15</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0181</th><td>REF-0181</td><td>Alpha</td><td>2026-07-16</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0014</th><td>REF-0014</td><td>Alpha</td><td>2026-07-17</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0133</th><td>REF-0133</td><td>Alpha</td><td>2026-07-17</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0020</th><td>REF-0020</td><td>Alpha</td><td>2026-07-18</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0032</th><td>REF-0032</td><td>Gamma</td><td>2026-07-18</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0071</th><td>REF-0071</td><td>Alpha</td><td>2026-07-18</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0139</th><td>REF-0139</td><td>Gamma</td><td>2026-07-21</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0199</th><td>REF-0199</td><td>Beta</td><td>2026-07-21</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0089</th><td>REF-0089</td><td>Alpha</td><td>2026-07-22</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0125</th><td>REF-0125</td><td>Gamma</td><td>2026-07-22</td><td>1</td><td>Atraso</td></tr><tr><th scope='row'>REQ-0200</th><td>REF-0200</td><td>Gamma</td><td>2026-07-23</td><td>1</td><td>Atraso</td></tr></tbody>
+      </table></div>
+    </section>
+    <footer>Os 240 registros foram gerados para demonstração. A base não contém informações pessoais nem de empregadores. Apenas as medidas de atraso usam a data de corte; as demais descrevem o retrato fixo da base.</footer>
+  </main>
+  <script>
+    const search = document.getElementById('request-search');
+    const queue = document.getElementById('queue-table');
+    const queueStatus = document.getElementById('queue-status');
+    const rows = queue.querySelectorAll('tbody tr');
+
+    function filterQueue() {
+      const query = search.value.toLowerCase().trim();
+      let hasMatches = false;
+      for (const row of rows) {
+        row.hidden = !row.textContent.toLowerCase().includes(query);
+        if (!row.hidden) hasMatches = true;
+      }
+      queue.hidden = !hasMatches;
+      queueStatus.textContent = hasMatches ? '' : 'Nenhuma solicitação encontrada.';
+    }
+
+    search.addEventListener('input', filterQueue);
+    filterQueue();
+  </script>
+</body>
+</html>
