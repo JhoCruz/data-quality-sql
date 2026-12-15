@@ -1,8 +1,39 @@
 # Back-Office Data Quality with SQL
 
+![Reproducible SQL checks turn operational data into a review queue](docs/images/project-banner.svg)
+
+[![Tests](https://github.com/JhoCruz/data-quality-sql/actions/workflows/tests.yml/badge.svg)](https://github.com/JhoCruz/data-quality-sql/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![SQLite](https://img.shields.io/badge/database-SQLite-4169A1.svg)](https://www.sqlite.org/)
+
 SQL checks and reports for a back-office request queue. The project loads **240 fictional requests** into SQLite, identifies overdue cases and inconsistent records, and exports a queue for review. No personal, employer, or production data is included.
 
-[Português](README.pt-BR.md) · [Run locally](#run-it) · [Results and review examples](docs/findings.md)
+[Português](README.pt-BR.md) · [Run locally](#run-it) · [Dashboard](#dashboard-preview) · [Results](docs/findings.md) · [Tests](tests/)
+
+| Dataset | Engine | Outputs |
+| --- | --- | --- |
+| 240 synthetic requests | SQLite + Python standard library | 6 CSVs, a summary, and an offline dashboard |
+
+## Run it
+
+Run this command from the repository root with **Python 3.10 or newer**. It uses the included CSV and the Python standard library.
+
+```bash
+python run.py --overdue-cutoff 2026-09-30
+```
+
+`run.py` writes six CSV reports, `summary.md`, and a self-contained `dashboard.html` to `reports/`. Open the HTML file in a browser to inspect the charts and search the review queue. You can change the overdue threshold with `--overdue-cutoff YYYY-MM-DD` or choose another report folder with `--output-dir PATH`.
+
+To regenerate the input CSV and run the tests, use the following commands.
+
+```bash
+python scripts/generate_data.py
+python -m unittest discover -s tests -v
+```
+
+The tests are configured to run on Linux with Python 3.10 and on Windows with Python 3.14. [GitHub Actions workflow](.github/workflows/tests.yml)
+
+## Dashboard preview
 
 ![Sample dashboard with four workload indicators and two charts showing quality checks and requests opened by month](docs/dashboard-preview.jpg)
 
@@ -42,25 +73,6 @@ For the fictional dataset on **2026-09-30**, the report shows:
 Other quality rules identify 5 requests whose due date precedes their opening date and 7 whose status conflicts with the closure date. Rule counts overlap; adding them would overstate the number of affected requests. The full outputs are generated locally in `reports/`.
 
 The [snapshot findings](docs/findings.md) explain the overlap between quality issues and overdue work, and trace the first four requests in the review queue.
-
-## Run it
-
-Run this command from the repository root with **Python 3.10 or newer**. It uses the included CSV and the Python standard library.
-
-```bash
-python run.py --overdue-cutoff 2026-09-30
-```
-
-`run.py` writes six CSV reports, `summary.md`, and a self-contained `dashboard.html` to `reports/`. Open the HTML file in a browser to inspect the charts and search the review queue. You can change the overdue threshold with `--overdue-cutoff YYYY-MM-DD` or choose another report folder with `--output-dir PATH`.
-
-To regenerate the input CSV and run the tests, use the following commands.
-
-```bash
-python scripts/generate_data.py
-python -m unittest discover -s tests -v
-```
-
-The tests are configured to run on Linux with Python 3.10 and on Windows with Python 3.14. [GitHub Actions workflow](.github/workflows/tests.yml)
 
 ## How to use the reports
 
